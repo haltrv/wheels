@@ -26,6 +26,8 @@ RUN \
         automake \
         cargo \
         libffi \
+        curl ca-certificates musl-dev gcc \
+    && (curl https://sh.rustup.rs -sSf | sh -s -- -yq) \
     && apk add --no-cache --virtual .build-dependencies \
         libffi-dev \
     && pip3 install \
@@ -35,6 +37,7 @@ RUN \
 
 # Set build environment information
 ENV \
+    PATH=/root/.cargo/bin:$PATH \
     ARCH=${BUILD_ARCH} \
     ABI=${CPYTHON_ABI}
 
